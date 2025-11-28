@@ -10,8 +10,20 @@ export async function registerUser(req, res) {
     try {
         const { username, email, password, confirmPassword } = req.body;
 
+        if(!username || !email || !password || !confirmPassword){
+            return res.status(400).json({ error: "All fields are required" });
+        }
+
+        if(username.length < 3){
+            return res.status(400).json({ error: "Username must be at least 3 characters long" });
+        }
+
         if(password !== confirmPassword){
             return res.status(400).json({ error: "Passwords do not match" });
+        }
+
+        if(password.length < 6){
+            return res.status(400).json({ error: "Password must be at least 6 characters long" });
         }
 
         const existingUser = await User.findOne({email});
@@ -51,6 +63,10 @@ export async function loginUser(req, res) {
         const user = await User.findOne({email});
         if(!user){
             return res.status(400).json({ error: "Invalid email or password" });
+        }
+
+        if(password.length < 6){
+            return res.status(400).json({ error: "Password must be at least 6 characters long" });
         }
 
         const isPasswordValid = await bcrypt.compare(password + pepper, user.password);
