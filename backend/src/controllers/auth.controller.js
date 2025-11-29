@@ -46,7 +46,7 @@ export async function registerUser(req, res) {
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true,
             secure: false,
-            sameSite: "strict",
+            sameSite: "Lax",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
@@ -81,7 +81,7 @@ export async function loginUser(req, res) {
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true,
             secure: false,
-            sameSite: "strict",
+            sameSite: "Lax",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
@@ -96,7 +96,7 @@ export async function logoutUser(req, res) {
     res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: false,
-        sameSite: "strict"
+        sameSite: "Lax"
     });
     res.status(200).json({ message: "Logout successful" });
 }

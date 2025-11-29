@@ -8,8 +8,9 @@ document.getElementById("login-form").addEventListener("submit", async (e) => {
         const res = await fetch("http://localhost:3000/api/auth/login", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
             },
+            "credentials": "include",
             body: JSON.stringify({email, password})
         })
 
