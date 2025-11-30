@@ -4,42 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DCA TRACKER</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Halaman dashboard</h1>
-    <button id="logout">logout</button>
-    <form id="dca-form">
-        <label for="search-coin">Coin:</label>
-        <input type="search" id="search-coin" list="coin-list" placeholder="Select coin" required>
-        <datalist id="coin-list"></datalist>
-        <br>
+<body class="bg-light">
 
-        <label for="amount">Amount:</label>
-        <input type="number" id="amount" placeholder="Amount" ><br>
-
-        <label for="currency">Currency</label>
-        <select id="currency" required>
-            <option value="usd" selected>USD</option>
-            <option value="idr">IDR</option>
-            <option value="eur">EUR</option>
-            <option value="jpy">JPY</option>
-        </select><br>
-
-        <label for="date">Date:</label>
-        <input type="date" id="date"><br>
-
-        <button id="submitBtn" type="submit">Add DCA</button>
-        <button id="cancelBtn" type="button" style="display:none;">Cancel</button>
-    </form>
-
-    <section id="dca-list-section">
-        <h2>Your DCA Entries</h2>
-        <div id="dca-list">
-
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid d-flex justify-content-between">
+            <span class="navbar-brand mb-0 h1">Crypto DCA Tracker</span>
+            <button id="logout" class="btn btn-outline-light btn-sm">Logout</button>
         </div>
-    </section>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container my-4">
+
+        <!-- FORM CARD -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Add / Edit DCA Entry</h5>
+            </div>
+            <div class="card-body">
+
+                <form id="dca-form">
+
+                    <!-- Coin field -->
+                    <div class="mb-3">
+                        <label for="search-coin" class="form-label">Coin</label>
+                        <input type="search" id="search-coin" list="coin-list" class="form-control" placeholder="Select coin" required>
+                        <datalist id="coin-list"></datalist>
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Amount</label>
+                        <input type="number" id="amount" class="form-control" placeholder="Amount">
+                    </div>
+
+                    <!-- Currency -->
+                    <div class="mb-3">
+                        <label for="currency" class="form-label">Currency</label>
+                        <select id="currency" class="form-select" required>
+                            <option value="usd" selected>USD</option>
+                            <option value="idr">IDR</option>
+                            <option value="eur">EUR</option>
+                            <option value="jpy">JPY</option>
+                        </select>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date</label>
+                        <input type="date" id="date" class="form-control">
+                    </div>
+
+                    <!-- Buttons -->
+                    <button id="submitBtn" type="submit" class="btn btn-primary">Add DCA</button>
+                    <button id="cancelBtn" type="button" class="btn btn-secondary" style="display:none;">Cancel</button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- LIST SECTION -->
+        <section id="dca-list-section" class="mb-5">
+            <h4 class="mb-3">Your DCA Entries</h4>
+            <div id="dca-list" class="list-group">
+                <!-- JS will insert entries here -->
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/dca.js"></script>
 </body>
 </html>

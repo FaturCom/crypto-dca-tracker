@@ -6,6 +6,19 @@ export async function createDCAEntry(req, res) {
         if(!userId) return res.status(401).json({ message: "Unauthorized" });
 
         let { coin, amountInvested, priceAtBuy, currency, date } = req.body;
+
+        if(!coin || !amountInvested || !priceAtBuy || !currency){
+            return res.status(400).json({ error: "Missing required fields" });
+        }
+
+        if(typeof coin !== 'string' || typeof currency !== 'string'){
+            return res.status(400).json({ error: "Invalid data types for coin or currency" });
+        }
+
+        if(isNaN(amountInvested) || isNaN(priceAtBuy) || amountInvested <= 0 || priceAtBuy <= 0){
+            return res.status(400).json({ error: "Amount invested and price at buy must be positive numbers" });
+        }
+
         const quantityBought = amountInvested / priceAtBuy;
 
         let finalDate = (!date || date.trim() === '') ? Date.now() : new Date(date);
@@ -62,6 +75,19 @@ export async function updateDCAEntry(req, res) {
 
         const id = req.params.id;
         let { coin, amountInvested, priceAtBuy, currency, date } = req.body;
+
+        if(!coin || !amountInvested || !priceAtBuy || !currency){
+            return res.status(400).json({ error: "Missing required fields" });
+        }
+
+        if(typeof coin !== 'string' || typeof currency !== 'string'){
+            return res.status(400).json({ error: "Invalid data types for coin or currency" });
+        }
+
+        if(isNaN(amountInvested) || isNaN(priceAtBuy) || amountInvested <= 0 || priceAtBuy <= 0){
+            return res.status(400).json({ error: "Amount invested and price at buy must be positive numbers" });
+        }
+
         const quantityBought = amountInvested / priceAtBuy;
 
         let finalDate = (!date || date.trim() === '') ? Date.now() : new Date(date);

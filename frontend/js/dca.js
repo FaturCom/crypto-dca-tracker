@@ -137,20 +137,30 @@ async function displayDca(dcaList) {
 
     dcaList.forEach(dca => {
         const div = document.createElement("div");
-        div.classList.add("dca-entry");
+        div.classList.add("dca-entry", "card", "mb-3", "p-3", "shadow-sm");
 
         div.innerHTML = `
-            <p data-coin="${dca.coin}">Coin: ${dca.coin}</p>
-            <p data-amountInvested="${dca.amountInvested}" data-currency="${dca.currency}">Amount Invested: ${dca.amountInvested} ${dca.currency.toUpperCase()}</p>
-            <p>Price at Buy: ${dca.priceAtBuy} ${dca.currency.toUpperCase()}</p>
-            <p>Quantity Bought: ${dca.quantityBought}</p>
-            <p data-date="${new Date(dca.date).toLocaleDateString()}">Date: ${new Date(dca.date).toLocaleDateString()}</p>
-            <button class="edit-btn" onclick="editDca('${dca._id}', this)">Edit</button>
-            <button class="delete-btn" onclick="deleteDca('${dca._id}')">Delete</button>
-        `
+            <p class="mb-1" data-coin="${dca.coin}"><strong>Coin:</strong> ${dca.coin}</p>
+
+            <p class="mb-1" data-amountInvested="${dca.amountInvested}" data-currency="${dca.currency}">
+                <strong>Amount Invested:</strong> ${dca.amountInvested} ${dca.currency.toUpperCase()}
+            </p>
+
+            <p class="mb-1"><strong>Price at Buy:</strong> ${dca.priceAtBuy} ${dca.currency.toUpperCase()}</p>
+            <p class="mb-1"><strong>Quantity Bought:</strong> ${dca.quantityBought}</p>
+
+            <p class="mb-2" data-date="${new Date(dca.date).toLocaleDateString()}">
+                <strong>Date:</strong> ${new Date(dca.date).toLocaleDateString()}
+            </p>
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-warning btn-sm edit-btn" onclick="editDca('${dca._id}', this)">Edit</button>
+                <button class="btn btn-danger btn-sm delete-btn" onclick="deleteDca('${dca._id}')">Delete</button>
+            </div>
+        `;
 
         listContainer.appendChild(div);
-    })
+    });
 }
 
 async function editDca(id, btn) {
